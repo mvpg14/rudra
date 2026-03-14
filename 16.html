@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>SweetCrave Bakery</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Montserrat;
+background:#0f172a;
+color:white;
+}
+
+/* HEADER */
+
+header{
+background:linear-gradient(90deg,#7c3aed,#ec4899);
+padding:20px;
+text-align:center;
+}
+
+nav{
+background:#111827;
+padding:15px;
+text-align:center;
+}
+
+nav a{
+color:white;
+margin:15px;
+text-decoration:none;
+font-weight:600;
+font-size:18px;
+}
+
+nav a:hover{
+color:#ec4899;
+}
+
+/* SECTIONS */
+
+section{
+padding:60px 10%;
+text-align:center;
+}
+
+/* PRODUCTS */
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+margin-top:40px;
+}
+
+.card{
+background:#1f2937;
+border-radius:12px;
+padding:20px;
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+box-shadow:0 10px 25px rgba(0,0,0,0.5);
+}
+
+.card img{
+width:100%;
+border-radius:10px;
+}
+
+.price{
+color:#22c55e;
+font-size:18px;
+font-weight:bold;
+margin:10px 0;
+}
+
+button{
+background:#ec4899;
+border:none;
+padding:10px 15px;
+color:white;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+background:#db2777;
+}
+
+/* CART */
+
+#cart{
+background:#1f2937;
+margin:40px;
+padding:30px;
+border-radius:10px;
+}
+
+input,select{
+padding:10px;
+margin:10px;
+width:220px;
+border-radius:5px;
+border:none;
+}
+
+/* FOOTER */
+
+footer{
+background:#020617;
+text-align:center;
+padding:20px;
+margin-top:40px;
+}
+
+.cart-count{
+background:red;
+padding:4px 8px;
+border-radius:50%;
+font-size:12px;
+margin-left:5px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>SweetCrave Bakery</h1>
+<p>Fresh Cakes • Pastries • Cookies</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#products">Products</a>
+<a href="#cart">Cart <span id="count" class="cart-count">0</span></a>
+</nav>
+
+<!-- HOME -->
+
+<section id="home">
+
+<h2>Welcome to SweetCrave</h2>
+
+<p>Order delicious bakery items online with fast delivery.</p>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<h2>About Us</h2>
+
+<p>
+SweetCrave Bakery is dedicated to making fresh and delicious bakery products
+every day. We use premium ingredients and bake with love.
+</p>
+
+</section>
+
+<!-- PRODUCTS -->
+
+<section id="products">
+
+<h2>Our Products</h2>
+
+<div class="products">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587">
+<h3>Chocolate Cake</h3>
+<p class="price">₹500</p>
+<button onclick="addToCart('Chocolate Cake',500)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1551024601-bec78aea704b">
+<h3>Doughnut</h3>
+<p class="price">₹550</p>
+<button onclick="addToCart('Strawberry Cake',550)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src=".html">
+<h3>Hazelnut chocolate</h3>
+<p class="price">₹150</p>
+<button onclick="addToCart('Cookies Pack',150)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1608198093002-ad4e005484ec">
+<h3>Fresh Bread</h3>
+<p class="price">₹80</p>
+<button onclick="addToCart('Fresh Bread',80)">Add to Cart</button>
+</div>
+
+</div>
+
+</section>
+
+<!-- CART -->
+
+<section id="cart">
+
+<h2>Your Cart</h2>
+
+<ul id="cartItems"></ul>
+
+<h3>Total: ₹<span id="total">0</span></h3>
+
+<h2>Delivery Details</h2>
+
+<input type="text" placeholder="Full Name"><br>
+<input type="text" placeholder="Address"><br>
+<input type="text" placeholder="Phone Number"><br>
+
+<h2>Delivery Option</h2>
+
+<select>
+<option>Standard Delivery</option>
+<option>Express Delivery</option>
+</select>
+
+<h2>Payment Method</h2>
+
+<select>
+<option>Cash on Delivery</option>
+<option>UPI Payment</option>
+<option>Debit/Credit Card</option>
+</select>
+
+<br><br>
+
+<button onclick="checkout()">Place Order</button>
+
+</section>
+
+<footer>
+
+<p>© 2026 SweetCrave Bakery | Online Store</p>
+
+</footer>
+
+<script>
+
+let total=0
+let count=0
+
+function addToCart(product,price){
+
+let li=document.createElement("li")
+
+li.innerText=product+" - ₹"+price
+
+document.getElementById("cartItems").appendChild(li)
+
+total+=price
+count++
+
+document.getElementById("total").innerText=total
+document.getElementById("count").innerText=count
+
+}
+
+function checkout(){
+
+if(count==0){
+alert("Your cart is empty")
+}
+else{
+alert("Order placed successfully! 🎉")
+}
+
+}
+
+</script>
+
+</body>
+</html>
